@@ -350,9 +350,97 @@
     .uv-glow { animation: none; opacity: .7; }
     .toast, .btn, .disc { transition: none; }
   }
+
+  /* Demo login + AVA context */
+  body.portal-gated .portal-shell { display: none; }
+  .login-gate {
+    min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    background: linear-gradient(160deg, var(--fog) 0%, #fff 45%, #e6f1f8 100%);
+  }
+  body:not(.portal-gated) .login-gate { display: none; }
+  .login-card {
+    width: min(920px, 100%); background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.08); padding: 28px 28px 32px;
+  }
+  .login-card h2 { font-size: 28px; margin-bottom: 8px; }
+  .login-card .lead { color: var(--ink-soft); margin-bottom: 22px; }
+  .acct-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .acct-pick { grid-template-columns: 1fr; } }
+  .acct-opt {
+    text-align: left; border: 2px solid var(--line); border-radius: 10px; padding: 18px; background: var(--fog);
+    cursor: pointer; transition: border-color .15s, box-shadow .15s;
+  }
+  .acct-opt:hover { border-color: var(--yellow-deep); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+  .acct-opt strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  .acct-opt .meta { font-size: 14px; color: var(--ink-soft); margin-bottom: 10px; }
+  .acct-opt .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--teal); }
+  .acct-opt ul { font-size: 14px; color: var(--ink-soft); margin: 8px 0 0; padding-left: 18px; list-style: disc; }
+  .demo-bar {
+    background: #1a3a52; color: #e8f2f8; font-size: 14px; border-bottom: 1px solid #0f2a3d;
+  }
+  .demo-bar .wrap {
+    display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between;
+    padding-top: 10px; padding-bottom: 10px;
+  }
+  .demo-bar .ctx { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .demo-bar .ctx code { background: rgba(255,255,255,.12); padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+  .demo-bar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .demo-bar .btn-sm { min-height: 34px; padding: 4px 14px; font-size: 14px; }
+  .demo-bar .btn-switch { background: transparent; border-color: #8cb4cc; color: #fff; }
+  .demo-bar .btn-switch:hover { background: #fff; color: var(--ink); }
+  .demo-scripts {
+    max-width: var(--max); margin: 0 auto 0; padding: 0 24px 12px;
+  }
+  .demo-scripts details {
+    background: #fffbeb; border: 1px solid #e8d48a; border-radius: 8px; padding: 10px 14px; font-size: 14px;
+  }
+  .demo-scripts summary { cursor: pointer; font-weight: 600; }
+  .demo-scripts ol { margin: 10px 0 0; padding-left: 20px; color: #3d3d3d; }
+  .demo-scripts li { margin: 6px 0; }
+  .demo-scripts button.copy {
+    margin-left: 8px; font-size: 12px; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line);
+    background: #fff; cursor: pointer;
+  }
+  .orders-demo { margin-top: 20px; padding: 14px 16px; background: var(--fog); border-radius: 8px; border: 1px solid var(--line); }
+  .orders-demo h4 { font-size: 16px; margin-bottom: 8px; }
+  .orders-demo table { font-size: 14px; margin: 0; }
 </style>
 </head>
-<body>
+<body class="portal-gated">
+
+<!-- Sign-in: picks demo account → sets Messenger customAttributes for the AVA -->
+<section class="login-gate" aria-labelledby="login-h">
+  <div class="login-card">
+    <p class="tag" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px;">Demonstration only</p>
+    <h2 id="login-h">Sign in to the partner portal</h2>
+    <p class="lead">Choose a trade account. Order Support Assistant receives your signed-in context automatically when you open chat—no manual start context in Messenger.</p>
+    <div class="acct-pick" role="list">
+      <button type="button" class="acct-opt" data-account="lakeshore" role="listitem">
+        <span class="tag">Story A · United States</span>
+        <strong>Lakeshore Builders Supply</strong>
+        <span class="meta">DEMO-ACCT-4410 · Purchasing Manager</span>
+        <ul>
+          <li>WD-100231 — in transit (tracking demo)</li>
+          <li>WD-100229 — delivered (invoice demo)</li>
+          <li>Cancel &amp; invoice-not-found scripts</li>
+        </ul>
+      </button>
+      <button type="button" class="acct-opt" data-account="prairie" role="listitem">
+        <span class="tag">Story B · Canada</span>
+        <strong>Prairie Appliance Distributors</strong>
+        <span class="meta">DEMO-ACCT-5521 · Operations Lead</span>
+        <ul>
+          <li>WD-100232 — on hold, declined card</li>
+          <li>WD-100233 — on hold, RH-01</li>
+          <li>Knowledge + order status demo</li>
+        </ul>
+      </button>
+    </div>
+    <p style="margin-top:18px;font-size:13px;color:var(--ink-soft);">Architect must map <code>customer_id</code>, <code>account_name</code>, <code>user_role</code>, and <code>customer_region</code> from participant data into AVA inputData.</p>
+  </div>
+</section>
+
+<div class="portal-shell">
 
 <!-- Shared SVG sprite: appliance line art + gradients -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -440,6 +528,26 @@
 
 <a class="skip" href="#main">Skip to main content</a>
 
+<div class="demo-bar" role="region" aria-label="Demo session">
+  <div class="wrap">
+    <div class="ctx">
+      <span><strong id="demoBarLabel">Demo session</strong></span>
+      <span>Chat context: <code id="demoBarId">—</code></span>
+      <span id="demoBarUser" class="sr-only"></span>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-sm btn-switch" id="switchAccount">Switch account</button>
+      <button type="button" class="btn btn-primary btn-sm" id="openChatDemo">Open order support chat</button>
+    </div>
+  </div>
+</div>
+<div class="demo-scripts wrap" id="demoScriptsWrap" hidden>
+  <details>
+    <summary>Suggested chat lines for this account (copy into Messenger)</summary>
+    <ol id="demoScriptList"></ol>
+  </details>
+</div>
+
 <div class="promo" role="region" aria-label="Current promotion">
   <div class="wrap">
     <span>Free freight on pallet orders of $2,500+ through December 23, 2026.&sect;</span>
@@ -485,8 +593,8 @@
     </form>
     <div class="acct">
       <div class="acct-id">
-        <strong>Lakeshore Appliance Co.</strong>
-        <span>Account 48217 &middot; Net 30</span>
+        <strong id="hdrAccountName">—</strong>
+        <span id="hdrAccountMeta">—</span>
       </div>
       <button type="button" class="cart-btn" id="cartBtn" aria-label="Cart, 0 items">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
@@ -566,8 +674,15 @@
   <section class="dash" aria-labelledby="dash-h">
     <div class="wrap dash-grid">
       <div>
-        <h2 id="dash-h">Welcome back, Lakeshore Appliance Co.</h2>
-        <p class="sub">Dealer agreement WD-2026 &middot; Indianapolis distribution center &middot; Sales rep: Dana Whitfield</p>
+        <h2 id="dash-h">Welcome back</h2>
+        <p class="sub" id="dash-sub">—</p>
+        <div class="orders-demo" id="ordersDemo">
+          <h4>Recent orders (demo data for chat)</h4>
+          <table>
+            <thead><tr><th>Order</th><th>Status</th><th>Use in chat</th></tr></thead>
+            <tbody id="ordersDemoBody"></tbody>
+          </table>
+        </div>
         <div class="stats">
           <div class="stat">
             <div class="label">Open orders</div>
@@ -794,8 +909,10 @@
     <p><a href="#">Terms of Use</a><a href="#">Privacy Notice</a><a href="#">Do Not Sell Or Share My Personal Information</a><a href="#">Sitemap</a><a href="#">Accessibility Statement</a></p>
     <p>&sect; Ends December 23, 2026 at 11:59 PM EST. Delivered to a single U.S. address. Availability of delivery, install and haul-away services varies by location. Excludes ground shipped products. Offer subject to change.</p>
   </div>
-  <div class="demo-note">Demonstration mockup. Accounts, prices, stock levels and orders on this page are fictional.</div>
+  <div class="demo-note">Demonstration mockup. Signed-in account drives Genesys Messenger customAttributes for Order Support Assistant v11. Prices and stock are fictional.</div>
 </footer>
+
+</div><!-- .portal-shell -->
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -985,19 +1102,170 @@
     e.target.reset();
   });
 
-  /* ---------- Genesys Web Messenger: open from page links ---------- */
+  /* ---------- Demo B2B accounts (AVA start context) ---------- */
+  var DEMO_ACCOUNTS = {
+    lakeshore: {
+      customer_id: 'DEMO-ACCT-4410',
+      account_name: 'Lakeshore Builders Supply',
+      user_role: 'Purchasing Manager',
+      customer_region: 'US',
+      agreement: 'Builder program WD-2026',
+      dc: 'Chicago distribution center',
+      rep: 'Marcus Chen',
+      orders: [
+        { id: 'WD-100231', status: 'In transit', hint: 'Status / tracking; cancel script; invoice not found' },
+        { id: 'WD-100229', status: 'Delivered', hint: 'Invoice success path' }
+      ],
+      scripts: [
+        'Please cancel order WD-100231.',
+        'Send me the invoice for WD-100231.',
+        'What\'s the status of order WD-100231?',
+        'I need the invoice for order WD-100229.'
+      ]
+    },
+    prairie: {
+      customer_id: 'DEMO-ACCT-5521',
+      account_name: 'Prairie Appliance Distributors',
+      user_role: 'Operations Lead',
+      customer_region: 'CA',
+      agreement: 'Dealer agreement PA-2026',
+      dc: 'Calgary distribution center',
+      rep: 'Dana Whitfield',
+      orders: [
+        { id: 'WD-100232', status: 'On hold — declined card', hint: 'Story B hero question' },
+        { id: 'WD-100233', status: 'On hold — RH-01', hint: 'Release review hold' }
+      ],
+      scripts: [
+        'Why is order WD-100232 on hold?',
+        'Why is order WD-100233 on hold?'
+      ]
+    }
+  };
+  var STORAGE_KEY = 'whirlpoolDemoAccount';
+  var currentAccount = null;
+  var genesysDbReady = false;
+
+  function getStoredAccountKey() {
+    try { return sessionStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+  function storeAccountKey(key) {
+    try { sessionStorage.setItem(STORAGE_KEY, key); } catch (e) {}
+  }
+
+  function messengerCustomAttributes(acc) {
+    return {
+      customer_id: acc.customer_id,
+      account_name: acc.account_name,
+      user_role: acc.user_role,
+      customer_region: acc.customer_region
+    };
+  }
+
+  function applyMessengerContext(acc, onDone, onFail) {
+    if (typeof Genesys !== 'function') {
+      if (onFail) onFail();
+      return;
+    }
+    var attrs = messengerCustomAttributes(acc);
+    function setDb() {
+      Genesys('command', 'Database.set', { messaging: { customAttributes: attrs } },
+        function () { if (onDone) onDone(attrs); },
+        function () { if (onFail) onFail(); });
+    }
+    if (genesysDbReady) setDb();
+    else Genesys('command', 'Database.set', { messaging: { customAttributes: attrs } }, onDone, onFail);
+  }
+
+  try {
+    Genesys('subscribe', 'Database.ready', function () { genesysDbReady = true; });
+  } catch (e) {}
+
+  function bindPortalUi(key) {
+    var acc = DEMO_ACCOUNTS[key];
+    if (!acc) return;
+    currentAccount = acc;
+    document.getElementById('hdrAccountName').textContent = acc.account_name;
+    document.getElementById('hdrAccountMeta').textContent = acc.customer_id + ' \u00b7 Net 30';
+    document.getElementById('dash-h').textContent = 'Welcome back, ' + acc.account_name;
+    document.getElementById('dash-sub').textContent = acc.agreement + ' \u00b7 ' + acc.dc + ' \u00b7 Sales rep: ' + acc.rep;
+    document.getElementById('demoBarLabel').textContent = acc.account_name;
+    document.getElementById('demoBarId').textContent = acc.customer_id;
+    var tbody = document.getElementById('ordersDemoBody');
+    tbody.innerHTML = '';
+    acc.orders.forEach(function (o) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + o.id + '</strong></td><td>' + o.status + '</td><td>' + o.hint + '</td>';
+      tbody.appendChild(tr);
+    });
+    var list = document.getElementById('demoScriptList');
+    list.innerHTML = '';
+    acc.scripts.forEach(function (line) {
+      var li = document.createElement('li');
+      li.textContent = line + ' ';
+      var cp = document.createElement('button');
+      cp.type = 'button';
+      cp.className = 'copy';
+      cp.textContent = 'Copy';
+      cp.addEventListener('click', function () {
+        navigator.clipboard.writeText(line).then(function () { toast('Copied to clipboard.'); }, function () { toast(line); });
+      });
+      li.appendChild(cp);
+      list.appendChild(li);
+    });
+    document.getElementById('demoScriptsWrap').hidden = false;
+  }
+
+  function enterPortal(key) {
+    if (!DEMO_ACCOUNTS[key]) return;
+    storeAccountKey(key);
+    bindPortalUi(key);
+    document.body.classList.remove('portal-gated');
+    applyMessengerContext(DEMO_ACCOUNTS[key],
+      function () { toast('Signed in as ' + DEMO_ACCOUNTS[key].account_name + '. Chat will use this account context.'); },
+      function () { toast('Signed in, but Messenger context could not be set yet. Open chat again in a moment.', true); });
+  }
+
+  document.querySelectorAll('.acct-opt').forEach(function (btn) {
+    btn.addEventListener('click', function () { enterPortal(btn.dataset.account); });
+  });
+
+  var stored = getStoredAccountKey();
+  if (stored && DEMO_ACCOUNTS[stored]) enterPortal(stored);
+
+  document.getElementById('switchAccount').addEventListener('click', function () {
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { Genesys('command', 'Messenger.close'); } catch (e) {}
+    currentAccount = null;
+    document.body.classList.add('portal-gated');
+    document.getElementById('demoScriptsWrap').hidden = true;
+    toast('Choose an account again. Start a new chat after switching.');
+  });
+
+  /* ---------- Genesys Web Messenger: context then open ---------- */
   function openChat(e) {
     if (e) e.preventDefault();
-    try {
-      Genesys('command', 'Messenger.open', {}, function () {}, function () {
-        toast('Chat is not available right now. Try again in a moment or call your sales rep.', true);
-      });
-    } catch (err) {
-      toast('Chat is not available right now. Try again in a moment or call your sales rep.', true);
+    if (!currentAccount) {
+      toast('Sign in with a demo account first.', true);
+      document.body.classList.add('portal-gated');
+      return;
     }
+    function launch() {
+      try {
+        Genesys('command', 'Messenger.open', {}, function () {}, function () {
+          toast('Chat is not available right now. Try again in a moment.', true);
+        });
+      } catch (err) {
+        toast('Chat is not available right now. Try again in a moment.', true);
+      }
+    }
+    applyMessengerContext(currentAccount, launch, function () {
+      toast('Could not set chat context. Check Messenger / Architect mapping.', true);
+      launch();
+    });
   }
   document.getElementById('openChatUtil').addEventListener('click', openChat);
   document.getElementById('openChatTool').addEventListener('click', openChat);
+  document.getElementById('openChatDemo').addEventListener('click', openChat);
 
   /* Keep placeholder links from jumping to the top of the page */
   document.querySelectorAll('a[href="#"]').forEach(function (a) {
